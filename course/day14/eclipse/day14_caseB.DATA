@@ -1,0 +1,81 @@
+-- Case B of the Day 14 notebook: producer 300 bbl/day with a 1000 psi minimum, 30 days
+-- The row of 20 blocks of Days 13 and 14, in ECLIPSE keywords (see docs/eclipse-deck.md).
+-- Run:  py -m kusim import-deck day14_caseB.DATA -o model_B.json --schedule-out schedule_B.json
+--       py -m kusim run model_B.json --out results_B/
+TITLE
+Day 14 row of 20 blocks, case B
+
+RUNSPEC
+DIMENS
+ 20 1 1 /
+OIL
+WATER
+FIELD
+START
+ 1 JAN 2020 /
+WELLDIMS
+ 2 1 1 2 /
+
+GRID
+-- blocks of 100 x 100 x 20 ft (the notebook's dx, dy, h)
+DXV
+ 20*100 /
+DYV
+ 100 /
+DZ
+ 20*20 /
+TOPS
+ 20*7500 /
+PORO
+ 20*0.2 /
+PERMX
+ 20*200 /
+COPY
+ PERMX PERMY /
+ PERMX PERMZ /
+/
+
+PROPS
+INCLUDE
+ 'day14_props.INC' /
+-- ct = 1e-5 1/psi, all of it from the rock
+ROCK
+ 3000 1E-5 /
+DENSITY
+ 50.0 50.0 0.05 /
+
+SOLUTION
+-- uniform start at 3000 psi (oil only)
+PRESSURE
+ 20*3000 /
+SWAT
+ 20*0 /
+
+SUMMARY
+WBHP
+ 'INJ' 'PROD' /
+WOPR
+ 'PROD' /
+
+SCHEDULE
+WELSPECS
+ 'INJ'  'G' 1  1 7500 'WATER' /
+ 'PROD' 'G' 20 1 7500 'OIL' /
+/
+COMPDAT
+-- well  i  j  k1 k2 status  satnum  CF  diameter (0.5 ft: radius 0.25 ft; skin 0)
+ 'INJ'  1* 1* 1  1  'OPEN' 1*  1*  0.5 /
+ 'PROD' 1* 1* 1  1  'OPEN' 1*  1*  0.5 /
+/
+WCONINJE
+ 'INJ' 'WATER' 'OPEN' 'RATE' 100 /
+/
+-- Case B: producer asked for 300 bbl/day with a minimum bottom-hole pressure of 1000 psi.
+-- The reservoir cannot deliver it: the well switches to BHP control at 1000 psi (about day 10.5)
+WCONPROD
+-- well  status mode  orat wrat grat lrat resv bhp
+ 'PROD' 'OPEN' 'LRAT' 3* 300 1* 1000 /
+/
+TSTEP
+ 120*0.25 /
+END
