@@ -133,7 +133,7 @@ uv run --with jupyterlab jupyter lab examples/tutorial_first_simulation.ipynb
 | learn by building a model in a notebook | `examples/tutorial_first_simulation.ipynb` |
 | let an LLM agent drive kusim | `examples/tutorial_agentic_workflow_local.ipynb` (free, local models with Ollama), `tutorial_agentic_workflow_frontier.ipynb` (Anthropic / OpenAI), `tutorial_agentic_workflow.ipynb` (provider-neutral); setup in [`docs/agent-tutorial.md`](docs/agent-tutorial.md) |
 | see the simulator checked against theory | `python examples/01_waterflood_1d.py` (1-D waterflood vs Buckley-Leverett, writes a PNG) |
-| see all the viewers (maps, GIFs, interactive 3-D, ParaView files) | `python examples/03_visualization.py` (about 25 s, writes to `examples/output/`) |
+| see all the viewers (maps, GIFs, interactive 3-D, ParaView files) | `python examples/03_visualization.py` (about 25 s, writes to `examples/output/`); what each viewer needs, and ParaView: [`docs/running-and-visualizing.md`](docs/running-and-visualizing.md) |
 | history match | `python examples/07_esmda_twin_experiment.py`, then [`docs/history-matching.md`](docs/history-matching.md) |
 | read the thesis case | `python examples/02_legacy_case.py`, [`docs/06-applications.md`](docs/06-applications.md) |
 | use kusim from a program or agent | [`AGENTS.md`](AGENTS.md), [`docs/json-format.md`](docs/json-format.md) |
@@ -144,6 +144,7 @@ Run the scripts from the repository root (the folder that contains `pyproject.to
 
 | Topic | Document |
 |---|---|
+| Running a case and visualising the results: requirements, every viewer, ParaView | [`docs/running-and-visualizing.md`](docs/running-and-visualizing.md) |
 | Inputs, outputs and every command of the command line (JSON format) | [`docs/json-format.md`](docs/json-format.md) |
 | Units, assumptions and guardrails | [`docs/units-and-assumptions.md`](docs/units-and-assumptions.md) |
 | The equations (thesis chapter 5, with the printed typos) and the applications (chapter 6) | [`docs/05-equations.md`](docs/05-equations.md), [`docs/06-applications.md`](docs/06-applications.md) |
